@@ -1,0 +1,27 @@
+{% extends 'base.html' %} 
+
+{% block content %} 
+
+</br >
+{% if api%} 
+  {%if api == "Error..."%} 
+    Error 
+  {%else%}
+    <div class="p-5 mb-4 bg-body-tertiary rounded-3">
+      <div class="container-fluid py-5">
+        <h1 class="display-5 fw-bold">{{api.0.Category.Name}}</h1>
+        <p class="col-md-8 fs-4">
+          {{api.0.ReportingArea}} Air quality: {{api.0.AQI}}
+        </p>
+        <a href="https://www.airnow.gov/?" class="btn btn-primary btn-lg">Learn more</a>
+      </div>
+    </div>
+        <br />
+        Air quality: {{api.0.AQI}}
+        <br />
+        Area: {{api.0.ReportingArea}} <br />
+        Category: {{api.0.Category.Name}} <br />
+  {%endif%} 
+{%endif%} 
+
+{% endblock %}
